@@ -4,6 +4,8 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
 ## Done
 
+- 2026-11-28: README matched to verified facts: the v1.3.3 DMG has a stapled notarization ticket and the app inside assesses as Notarized Developer ID (the DMG container itself is not code-signed); the UI suite exists and passed 23 of 24 on an iPhone 17 simulator. `CLAUDE.md` now says the same about the test target. Outline jump confirmed working by hand on iPhone and iPad.
+
 - 2026-11-28: macOS open picker. The system Open button stays disabled with nothing selected, so the browsed folder could not be chosen. `openPicker` now adds an "Open This Folder" accessory (`OpenThisFolderButton`) that ends the panel with OK so the sandbox grants the folder. Confirmed working on Mac. Not yet checked on iPhone or iPad, where `.fileImporter([.folder, .item])` is unchanged.
 - 2026-11-28: Breadcrumb for standalone files (no folder open, or outside it): shows the on-disk path with the real home as `~`; on macOS a folder segment opens the picker at that folder, on iOS those segments are disabled. The in-tree check resolves symlinks. Hidden on iPhone by design.
 - 2026-11-28: "No Folder Open" sidebar empty state: buttons stacked, they clipped side by side.
@@ -56,7 +58,7 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 - Opening a single file gives no folder tree around it (sandbox grants only that file). Idea: offer to grant the parent folder in the same step. Needs a decision.
 - Check the open picker and breadcrumb on iPhone and iPad; if the folder cannot be chosen there, split into separate Open Folder and Open File entries.
 - Ship a build with the 2026-11-28 fixes (`/vera-ship`).
-- `CLAUDE.md` says there is no test target, but `Vera/VeraUITests` exists; fix the line.
+- `ExtraUITests.testOutlineJumpInTheEditor` fails on iPhone: in edit mode Outline sits in the toolbar's "More" overflow menu, which XCUITest cannot read (tap, coordinate tap and long press all tried). The feature works by hand on iPhone and iPad. Options: skip on compact width, or leave as a known limitation. The working tree has uncommitted debug edits in that file to discard.
 
 - **1.4.0 (build 6): the notarized DMG is attached to the `v1.4.0` pre-release, and the same build goes to TestFlight.** It carries everything since 1.3.4: sidebar allowlist, sorting, CSV preview, UTF-16/Latin-1, INI highlighting, hidden files, faster wikilinks, closing a tab from the list, iCloud first-tap and scan fixes. Verified on iPhone and iPad; the Mac got a build and launch smoke test only, so check the sidebar, sort menu and hidden-files setting there. The pre-release flag stays so `/releases/latest` stays on 1.3.3. App Store submission waits for the next weekly release.
 - **Relative links ignore the hidden setting:** a `[text](.hidden/file.md)` link opens by path even with Show Hidden Files off. Left as is; blocking it would make explicit links fail silently.
