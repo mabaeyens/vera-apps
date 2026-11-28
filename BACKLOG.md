@@ -4,6 +4,11 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
 ## Done
 
+- 2026-11-28: macOS open picker. The system Open button stays disabled with nothing selected, so the browsed folder could not be chosen. `openPicker` now adds an "Open This Folder" accessory (`OpenThisFolderButton`) that ends the panel with OK so the sandbox grants the folder. Confirmed working on Mac. Not yet checked on iPhone or iPad, where `.fileImporter([.folder, .item])` is unchanged.
+- 2026-11-28: Breadcrumb for standalone files (no folder open, or outside it): shows the on-disk path with the real home as `~`; on macOS a folder segment opens the picker at that folder, on iOS those segments are disabled. The in-tree check resolves symlinks. Hidden on iPhone by design.
+- 2026-11-28: "No Folder Open" sidebar empty state: buttons stacked, they clipped side by side.
+- 2026-11-28: README audited against the code: removed unsupported claims (free forever, nothing sent anywhere, Gatekeeper, iCloud framing), added an architect-who-builds / AI-assistance / no-warranty note, no em dashes.
+
 - 2026-11-25: Sidebar lists only openable files. `FileAllowlist.isListable` (new): binary list wins, then an extension and filename allowlist, then a 4 KB content sniff (UTF-16 BOM or no NUL byte); undownloaded iCloud files are listed only on an allowlist match. `FileKind.binaryExtensions` grew, plus a `UTType` check for unknown binaries. The iOS Open picker still shows every file (`.item`), because it can only filter by type and would grey out `.conf` and `.env`. Verified on iPhone and iPad.
 - 2026-11-25: Encoding fallback in `DocumentStore.readDecoded`: UTF-8, then UTF-16 with BOM, then Latin-1, remembered per document (`EditorViewModel.fileEncoding`) and used on save. A character Latin-1 can't hold falls back to UTF-8 for that save. Reading and saving an edit verified on iPhone (Latin-1 `.conf`, `güero`).
 - 2026-11-25: Large CSV and TSV preview. Over 1 MB, `DocumentStore.readTablePreview` reads the first 500 KB and keeps 100 lines; `EditorViewModel.isTablePreview` makes it read-only (no edit, no save, no lint) and `ViewingModeView` shows the notice. Verified on iPhone. A quoted cell containing a newline can split a row at the cut.
@@ -47,6 +52,11 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 ---
 
 ## Pending
+
+- Opening a single file gives no folder tree around it (sandbox grants only that file). Idea: offer to grant the parent folder in the same step. Needs a decision.
+- Check the open picker and breadcrumb on iPhone and iPad; if the folder cannot be chosen there, split into separate Open Folder and Open File entries.
+- Ship a build with the 2026-11-28 fixes (`/vera-ship`).
+- `CLAUDE.md` says there is no test target, but `Vera/VeraUITests` exists; fix the line.
 
 - **1.4.0 (build 6): the notarized DMG is attached to the `v1.4.0` pre-release, and the same build goes to TestFlight.** It carries everything since 1.3.4: sidebar allowlist, sorting, CSV preview, UTF-16/Latin-1, INI highlighting, hidden files, faster wikilinks, closing a tab from the list, iCloud first-tap and scan fixes. Verified on iPhone and iPad; the Mac got a build and launch smoke test only, so check the sidebar, sort menu and hidden-files setting there. The pre-release flag stays so `/releases/latest` stays on 1.3.3. App Store submission waits for the next weekly release.
 - **Relative links ignore the hidden setting:** a `[text](.hidden/file.md)` link opens by path even with Show Hidden Files off. Left as is; blocking it would make explicit links fail silently.
