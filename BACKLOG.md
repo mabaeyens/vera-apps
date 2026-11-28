@@ -4,7 +4,7 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
 ## Done
 
-- 2026-11-28: README matched to verified facts: the v1.3.3 DMG has a stapled notarization ticket and the app inside assesses as Notarized Developer ID (the DMG container itself is not code-signed); the UI suite exists and passed 23 of 24 on an iPhone 17 simulator. `CLAUDE.md` now says the same about the test target. Outline jump confirmed working by hand on iPhone and iPad.
+- 2026-11-28: README matched to verified facts: the v1.3.3 DMG has a stapled notarization ticket and the app inside assesses as Notarized Developer ID (the DMG container itself is not code-signed); the same holds for the v1.4.0 pre-release DMG; the UI suite exists and passed 23 of 24 on an iPhone 17 simulator. `CLAUDE.md` now says the same about the test target. Outline jump confirmed working by hand on iPhone and iPad.
 
 - 2026-11-28: macOS open picker. The system Open button stays disabled with nothing selected, so the browsed folder could not be chosen. `openPicker` now adds an "Open This Folder" accessory (`OpenThisFolderButton`) that ends the panel with OK so the sandbox grants the folder. Confirmed working on Mac. Not yet checked on iPhone or iPad, where `.fileImporter([.folder, .item])` is unchanged.
 - 2026-11-28: Breadcrumb for standalone files (no folder open, or outside it): shows the on-disk path with the real home as `~`; on macOS a folder segment opens the picker at that folder, on iOS those segments are disabled. The in-tree check resolves symlinks. Hidden on iPhone by design.
