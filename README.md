@@ -12,7 +12,7 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
 ## Download
 
-- **macOS**: the `.dmg` on the [Releases page](https://github.com/mabaeyens/vera-apps/releases/latest) is signed with a Developer ID and submitted for notarization, so no App Store is needed.
+- **macOS**: the `.dmg` on the [Releases page](https://github.com/mabaeyens/vera-apps/releases/latest) is signed with a Developer ID and notarized by Apple (the notarization ticket is stapled to the `.dmg`), so no App Store is needed.
 - **iOS / iPadOS**: [Vera on the App Store](https://apps.apple.com/app/id6768027447). A public [TestFlight beta](https://testflight.apple.com/join/AyS6RfM8) is also available.
 
 ## Screenshots
@@ -71,7 +71,7 @@ SIM=<simulator-udid> bash scripts/ui-tests.sh                  # whole suite on 
 DEVICE=<device-udid> TESTS="FeatureUITests" bash scripts/ui-tests.sh   # one class on a device
 ```
 
-`StoreScreenshotTests` regenerates the App Store screenshots from a sample docs repo (`-VeraUITestStore`); the current set is in `AppStore/screenshots`. I do not have a coverage figure or a record of the suite passing on every release.
+`StoreScreenshotTests` regenerates the App Store screenshots from a sample docs repo (`-VeraUITestStore`); the current set is in `AppStore/screenshots`. I do not have a coverage figure or a record of the suite passing on every release. My last full run, on an iPhone 17 simulator, passed 23 of 24 tests; `testOutlineJumpInTheEditor` failed because the Outline button was not found.
 
 ## Privacy
 
