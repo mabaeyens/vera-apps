@@ -4,6 +4,9 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
 ## Done
 
+- 2026-12-05: App Store creative assets prepared. Mockups for the product page header (3840x1646), search results (3840x2560) and universal hero (5244x2950) in `AppStore/creative-mockups/` (option A teal chosen; B paper kept for reference; `src/` holds the HTML). Specs checked against Apple's live pages and the API reference data; layouts verified against the published safe areas. The three A images are uploaded to the App Store Connect Asset Library (category `CREATIVE_ASSETS`, all `PREPARE_FOR_SUBMISSION`, matched to the right specs) and are not placed anywhere yet.
+- 2026-12-05: App Store Connect: the stale 1.3.4 version was renamed to 1.4.0, build 6 attached, What's New written; 1.4.0 is now `WAITING_FOR_REVIEW`.
+
 - 2026-11-28: README matched to verified facts: the v1.3.3 DMG has a stapled notarization ticket and the app inside assesses as Notarized Developer ID (the DMG container itself is not code-signed); the same holds for the v1.4.0 pre-release DMG; the UI suite exists and passed 23 of 24 on an iPhone 17 simulator. `CLAUDE.md` now says the same about the test target. Outline jump confirmed working by hand on iPhone and iPad.
 
 - 2026-11-28: macOS open picker. The system Open button stays disabled with nothing selected, so the browsed folder could not be chosen. `openPicker` now adds an "Open This Folder" accessory (`OpenThisFolderButton`) that ends the panel with OK so the sandbox grants the folder. Confirmed working on Mac. Not yet checked on iPhone or iPad, where `.fileImporter([.folder, .item])` is unchanged.
@@ -55,6 +58,10 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
 ## Pending
 
+- Place the uploaded creative assets (header `1f000019-367e-8737-803e-0d1f21b39cc0`, search `4cc00019-367e-8737-8024-dc1314c2616b`, universal hero `bc800019-367e-8737-801d-d9e6a4db0915`) on the 1.4.1 version localization with `POST /v1/appAssetLibraryPlacements` (`PRODUCT_PAGE_HEADER_ASSET` and `APP_STORE_SEARCH_RESULTS_ASSET`, group `DEFAULT_PROFILE`), or submit them standalone from the Asset Library and Publish on the live version. Check how they crop in App Store Connect's product page preview. They only show on iOS 27 and iPadOS 27 or later.
+- Refresh the App Store screenshots for 1.4.0 (sort menu, hidden-files setting); the current iPhone 6.9" and iPad 13" sets predate it.
+- `vera_icon_light_1024.png` at the repo root has a faint checkerboard baked in; fix or replace it.
+- 1.4.0 App Review outcome: check in App Store Connect.
 - Opening a single file gives no folder tree around it (sandbox grants only that file). Idea: offer to grant the parent folder in the same step. Needs a decision.
 - Check the open picker and breadcrumb on iPhone and iPad; if the folder cannot be chosen there, split into separate Open Folder and Open File entries.
 - Ship a build with the 2026-11-28 fixes (`/vera-ship`).
@@ -89,6 +96,9 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 ---
 
 ## Notes
+
+- **Creative assets API (2026-12-05):** App Store Connect has an App Asset Library API (`/v1/appAssetLibraryImages`, `/v1/appAssetLibraryPlacements`, reference data at `/v1/appAssetLibraryRefData`). Flow: reserve, PUT the bytes to the returned URLs, commit with `uploaded: true`, wait for `PREPARE_FOR_SUBMISSION`, then place. Image specs are exact sizes, the binary is immutable after commit, and a placement cannot be added to an approved version. The universal 5244x2950 PNG is accepted for both header and search results. Upload helper used the credentials in `~/.appstoreconnect/mira-release-credentials`.
+- **Safe areas (Apple, 2026-12-05):** header 1646x661 at (1097, 493); search results up to 2168x1030 at (836, 765); universal 1402x962 at (1921, 660). Keep text and the icon inside; backgrounds may bleed.
 
 - **Capturing iPad landscape screenshots:** `XCUIScreenshot` on a rotated iPad simulator returns a broken composite (portrait canvas, black top quarter, clipped right edge, EXIF orientation 8). `StoreScreenshotTests` now signals through `VERA_SHOT_SIGNAL` and `/tmp/claude_web_shots_sim.sh` grabs the real display with `simctl io screenshot`. Modes come from `TEST_RUNNER_VERA_SHOT_MODE` (`landscape`, `dark`); dark needs `simctl ui <udid> appearance dark`, the `-AppleInterfaceStyle` launch argument does nothing. Landscape iPad has no scrolled shot because the whole README fits.
 - **`DEVELOPMENT_TEAM` Team ID in `project.pbxproj`** — reviewed 2026-07-06 ahead of making the repo public: `HTVGRBVW58` is a Team ID (not a credential, grants no access) and is already exposed via every shipped IPA/TestFlight build/App Store Connect metadata. Accepted as non-sensitive; no git history rewrite planned.
